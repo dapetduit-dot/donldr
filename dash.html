@@ -177,6 +177,10 @@
                                 <i data-lucide="search" class="w-4 h-4 text-purple-500"></i>
                                 <span>Pengaturan SEO</span>
                             </button>
+                            <button onclick="switchAdminTab('settings')" id="tab-btn-settings" class="admin-tab-btn w-full px-3.5 py-2.5 rounded-xl text-sm font-semibold text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 flex items-center gap-3 transition">
+                                <i data-lucide="settings" class="w-4 h-4 text-amber-500"></i>
+                                <span>Pengaturan Website</span>
+                            </button>
                         </nav>
                     </div>
 
@@ -422,6 +426,53 @@ CREATE POLICY "Allow public read logs" ON download_logs FOR SELECT USING (true);
                         </div>
                     </div>
 
+                    <!-- TAB 6: WEBSITE & ACCOUNT SETTINGS -->
+                    <div id="admin-tab-settings" class="admin-tab-content hidden space-y-6">
+                        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm max-w-4xl">
+                            <h2 class="text-lg font-bold mb-1">Pengaturan Umum Website</h2>
+                            <p class="text-xs text-slate-500 mb-5">Pengaturan ini disimpan di Supabase dan dapat dibaca oleh website publik.</p>
+                            <form id="website-settings-form" class="space-y-4">
+                                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                                    <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Nama Website</label><input id="site-setting-name" maxlength="80" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" value="TikTok Downloader"></div>
+                                    <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">URL Website</label><input id="site-setting-url" type="url" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" value="https://tiktok.donldr.my.id"></div>
+                                    <div class="sm:col-span-2"><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Email Dukungan</label><input id="site-setting-email" type="email" placeholder="support@example.com" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm"></div>
+                                </div>
+                                <div class="border-t border-slate-200 dark:border-slate-800 pt-4 space-y-3">
+                                    <label class="flex items-center gap-3 text-sm font-semibold"><input id="site-setting-maintenance" type="checkbox" class="w-4 h-4 accent-rose-600"> Aktifkan mode maintenance</label>
+                                    <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Pesan Maintenance</label><textarea id="site-setting-maintenance-message" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">Website sedang dalam pemeliharaan. Silakan kembali beberapa saat lagi.</textarea></div>
+                                    <div class="flex flex-wrap gap-5">
+                                        <label class="flex items-center gap-2 text-sm"><input id="site-setting-mp4" type="checkbox" checked class="w-4 h-4 accent-emerald-600"> Izinkan MP4</label>
+                                        <label class="flex items-center gap-2 text-sm"><input id="site-setting-mp3" type="checkbox" checked class="w-4 h-4 accent-emerald-600"> Izinkan MP3</label>
+                                    </div>
+                                </div>
+                                <button type="submit" class="px-6 py-2.5 rounded-xl bg-brand-pink hover:bg-rose-600 text-white font-semibold text-sm">Simpan Pengaturan Website</button>
+                            </form>
+                        </div>
+                        <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm max-w-4xl">
+                            <h2 class="text-lg font-bold mb-1">Keamanan Akun Administrator</h2>
+                            <p id="admin-account-email" class="text-xs text-slate-500 mb-5">Memuat akun administrator...</p>
+                            <form id="admin-change-password-form" class="space-y-4 max-w-xl">
+                                <h3 class="font-semibold text-sm">Ganti Password</h3>
+                                <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Password Baru</label><input id="admin-setting-new-password" type="password" minlength="8" autocomplete="new-password" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" placeholder="Minimal 8 karakter"></div>
+                                <div><label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Konfirmasi Password Baru</label><input id="admin-setting-confirm-password" type="password" minlength="8" autocomplete="new-password" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm" placeholder="Ulangi password baru"></div>
+                                <button type="submit" class="px-5 py-2.5 rounded-xl bg-zinc-950 dark:bg-brand-pink text-white font-semibold text-sm">Perbarui Password</button>
+                            </form>
+                            <div class="border-t border-slate-200 dark:border-slate-800 mt-6 pt-5 max-w-xl">
+                                <h3 class="font-semibold text-sm mb-3">Ganti Email Administrator</h3>
+                                <form id="admin-change-email-form" class="space-y-3">
+                                    <input id="admin-setting-new-email" type="email" required placeholder="Email baru" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm">
+                                    <button type="submit" class="px-5 py-2.5 rounded-xl bg-slate-800 text-white font-semibold text-sm">Kirim Verifikasi Email</button>
+                                    <p class="text-xs text-slate-500">Supabase akan meminta verifikasi email sesuai pengaturan Auth proyek.</p>
+                                </form>
+                            </div>
+                            <div class="border-t border-slate-200 dark:border-slate-800 mt-6 pt-5">
+                                <h3 class="font-semibold text-sm mb-2">Sesi & Keamanan</h3>
+                                <p class="text-xs text-slate-500 mb-3">Jika menggunakan komputer bersama, keluar setelah selesai mengelola website.</p>
+                                <button type="button" onclick="logoutAdmin()" class="px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-semibold text-sm">Keluar dari Semua Sesi di Perangkat Ini</button>
+                            </div>
+                        </div>
+                    </div>
+
                     <!-- TAB 5: SEO SETTINGS -->
                     <div id="admin-tab-seo" class="admin-tab-content hidden">
                         <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm max-w-3xl">
@@ -537,6 +588,25 @@ CREATE POLICY "Allow public read logs" ON download_logs FOR SELECT USING (true);
             document.getElementById('admin-login-screen').classList.add('hidden');
             document.getElementById('admin-dashboard-wrapper').classList.remove('hidden');
             refreshAdminDashboard();
+            loadWebsiteSettings();
+            authClient?.auth.getUser().then(({data}) => {
+                const el = document.getElementById('admin-account-email');
+                if (el) el.textContent = data?.user?.email ? 'Login sebagai: ' + data.user.email : 'Akun administrator';
+            });
+        }
+
+        async function loadWebsiteSettings() {
+            if (!authClient) return;
+            const { data, error } = await authClient.from('site_settings').select('*').eq('id', 1).maybeSingle();
+            if (error) { console.warn('Load website settings:', error.message); return; }
+            const v = data || {};
+            document.getElementById('site-setting-name').value = v.site_name || 'TikTok Downloader';
+            document.getElementById('site-setting-url').value = v.site_url || 'https://tiktok.donldr.my.id';
+            document.getElementById('site-setting-email').value = v.support_email || '';
+            document.getElementById('site-setting-maintenance').checked = Boolean(v.maintenance_mode);
+            document.getElementById('site-setting-maintenance-message').value = v.maintenance_message || 'Website sedang dalam pemeliharaan. Silakan kembali beberapa saat lagi.';
+            document.getElementById('site-setting-mp4').checked = v.allow_mp4 !== false;
+            document.getElementById('site-setting-mp3').checked = v.allow_mp3 !== false;
         }
 
         async function checkAdminSession() {
@@ -616,6 +686,61 @@ CREATE POLICY "Allow public read logs" ON download_logs FOR SELECT USING (true);
         }
 
         function setupAdminListeners() {
+            document.getElementById('website-settings-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                if (!authClient) return showToast('Supabase Auth belum terhubung.', 'error');
+                const { data: userData } = await authClient.auth.getUser();
+                const payload = {
+                    id: 1,
+                    site_name: document.getElementById('site-setting-name').value.trim(),
+                    site_url: document.getElementById('site-setting-url').value.trim(),
+                    support_email: document.getElementById('site-setting-email').value.trim() || null,
+                    maintenance_mode: document.getElementById('site-setting-maintenance').checked,
+                    maintenance_message: document.getElementById('site-setting-maintenance-message').value.trim(),
+                    allow_mp4: document.getElementById('site-setting-mp4').checked,
+                    allow_mp3: document.getElementById('site-setting-mp3').checked,
+                    updated_by: userData?.user?.email || null,
+                    updated_at: new Date().toISOString()
+                };
+                const { error } = await authClient.from('site_settings').upsert(payload, { onConflict: 'id' });
+                if (error) { console.error(error); showToast('Gagal menyimpan pengaturan: ' + error.message, 'error'); return; }
+                showToast('Pengaturan website berhasil disimpan di Supabase.', 'success');
+            });
+
+            document.getElementById('admin-change-password-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const password = document.getElementById('admin-setting-new-password').value;
+                const confirm = document.getElementById('admin-setting-confirm-password').value;
+                if (password.length < 8) return showToast('Password minimal 8 karakter.', 'error');
+                if (password !== confirm) return showToast('Konfirmasi password tidak sama.', 'error');
+                const button = e.currentTarget.querySelector('button[type="submit"]');
+                button.disabled = true; button.textContent = 'Memperbarui...';
+                try {
+                    const { error } = await authClient.auth.updateUser({ password });
+                    if (error) throw error;
+                    e.currentTarget.reset();
+                    showToast('Password administrator berhasil diperbarui.', 'success');
+                } catch (err) {
+                    console.error(err);
+                    showToast('Gagal mengganti password: ' + (err.message || 'Silakan login ulang.'), 'error');
+                } finally { button.disabled = false; button.textContent = 'Perbarui Password'; }
+            });
+
+            document.getElementById('admin-change-email-form').addEventListener('submit', async (e) => {
+                e.preventDefault();
+                const email = document.getElementById('admin-setting-new-email').value.trim().toLowerCase();
+                const button = e.currentTarget.querySelector('button[type="submit"]');
+                button.disabled = true; button.textContent = 'Mengirim...';
+                try {
+                    const { error } = await authClient.auth.updateUser({ email });
+                    if (error) throw error;
+                    showToast('Permintaan perubahan email dikirim. Selesaikan verifikasi dari email Anda.', 'success');
+                } catch (err) {
+                    console.error(err);
+                    showToast('Gagal mengubah email: ' + (err.message || 'Periksa konfigurasi Supabase Auth.'), 'error');
+                } finally { button.disabled = false; button.textContent = 'Kirim Verifikasi Email'; }
+            });
+
             const passwordInput = document.getElementById('admin-password-input');
             document.getElementById('toggle-admin-password').addEventListener('click', (e) => {
                 const button = e.currentTarget;
