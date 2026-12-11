@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, nofollow">
-    <title>Admin Control Center - tik.downldr.my.id</title>
+    <title>Admin Control Center - TikTok Downloader</title>
 
     <!-- Favicon Hitam Khas TikTok -->
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%2309090b'/%3E%3Cpath d='M43.5 23.2c-3.1 0-5.8-1.9-6.9-4.7v16.1c0 5.6-4.6 10.2-10.2 10.2S16.2 40.2 16.2 34.6s4.6-10.2 10.2-10.2c.6 0 1.2.1 1.8.2v5.3c-.6-.2-1.2-.3-1.8-.3-2.7 0-4.9 2.2-4.9 4.9s2.2 4.9 4.9 4.9 4.9-2.2 4.9-4.9V13h5.3c.4 3.9 3.6 7 7.6 7.3v5.2c-.2-.2-.5-.3-.7-.3z' fill='%2325f4ee' transform='translate(-1.5,-1.5)'/%3E%3Cpath d='M43.5 23.2c-3.1 0-5.8-1.9-6.9-4.7v16.1c0 5.6-4.6 10.2-10.2 10.2S16.2 40.2 16.2 34.6s4.6-10.2 10.2-10.2c.6 0 1.2.1 1.8.2v5.3c-.6-.2-1.2-.3-1.8-.3-2.7 0-4.9 2.2-4.9 4.9s2.2 4.9 4.9 4.9 4.9-2.2 4.9-4.9V13h5.3c.4 3.9 3.6 7 7.6 7.3v5.2c-.2-.2-.5-.3-.7-.3z' fill='%23fe2c55' transform='translate(1.5,1.5)'/%3E%3Cpath d='M43.5 23.2c-3.1 0-5.8-1.9-6.9-4.7v16.1c0 5.6-4.6 10.2-10.2 10.2S16.2 40.2 16.2 34.6s4.6-10.2 10.2-10.2c.6 0 1.2.1 1.8.2v5.3c-.6-.2-1.2-.3-1.8-.3-2.7 0-4.9 2.2-4.9 4.9s2.2 4.9 4.9 4.9 4.9-2.2 4.9-4.9V13h5.3c.4 3.9 3.6 7 7.6 7.3v5.2c-.2-.2-.5-.3-.7-.3z' fill='%23ffffff'/%3E%3C/svg%3E">
@@ -53,14 +53,18 @@
                 </div>
                 <div>
                     <h1 class="font-extrabold text-lg">Admin Control Center</h1>
-                    <p class="text-xs text-slate-500">tik.downldr.my.id</p>
+                    <p class="text-xs text-slate-500">TikTok Downloader</p>
                 </div>
             </div>
-            <p class="text-xs text-slate-500 mb-5">Masukkan kata sandi administrator untuk mengakses dashboard analitik, Google AdSense, dan Supabase. (Default demo: <code class="bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded font-bold text-brand-pink">admin123</code>)</p>
+            <p class="text-xs text-slate-500 mb-5">Masuk menggunakan email dan kata sandi akun administrator yang terdaftar di Supabase Auth. Hanya akun yang telah diberi akses administrator yang dapat membuka dashboard.</p>
             <form id="admin-login-form" class="space-y-4">
                 <div>
-                    <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Password Administrator</label>
-                    <input type="password" id="admin-password-input" required placeholder="••••••••" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-pink">
+                    <label for="admin-email-input" class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Email Administrator</label>
+                    <input type="email" id="admin-email-input" required autocomplete="username" placeholder="admin@email.com" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-pink">
+                </div>
+                <div>
+                    <label for="admin-password-input" class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Password</label>
+                    <input type="password" id="admin-password-input" required autocomplete="current-password" placeholder="Masukkan password Supabase" class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm focus:outline-none focus:ring-2 focus:ring-brand-pink">
                 </div>
                 <button type="submit" class="w-full py-3 rounded-xl bg-zinc-950 dark:bg-brand-pink text-white font-bold text-sm hover:opacity-95 transition shadow-md">
                     Masuk ke Dashboard
@@ -425,8 +429,11 @@ CREATE POLICY "Allow public read logs" ON download_logs FOR SELECT USING (true);
         const STORAGE_KEY_ADS = 'tiksave_ads_config_v1';
         const STORAGE_KEY_SB = 'tiksave_supabase_config_v1';
         const STORAGE_KEY_AUTH = 'tiksave_admin_authenticated';
+        const SUPABASE_AUTH_URL = 'https://mvzdzuuamkhmwxkjpors.supabase.co';
+        const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_zxgZRsniKY2QQ7xizzMCmg_3UhEKglC';
 
         let supabaseClient = null;
+        let authClient = null;
         let trafficChartInstance = null;
         let formatChartInstance = null;
 
@@ -434,9 +441,10 @@ CREATE POLICY "Allow public read logs" ON download_logs FOR SELECT USING (true);
             lucide.createIcons();
             initTheme();
             initSupabase();
+            initSupabaseAuth();
             loadAdSenseConfig();
-            checkAdminSession();
             setupAdminListeners();
+            checkAdminSession();
         });
 
         function showToast(message, type = 'info') {
@@ -472,20 +480,59 @@ CREATE POLICY "Allow public read logs" ON download_logs FOR SELECT USING (true);
             document.getElementById('theme-toggle-desk')?.addEventListener('click', toggleFn);
         }
 
-        function checkAdminSession() {
-            if (sessionStorage.getItem(STORAGE_KEY_AUTH) === 'true') {
-                document.getElementById('admin-login-screen').classList.add('hidden');
-                document.getElementById('admin-dashboard-wrapper').classList.remove('hidden');
-                refreshAdminDashboard();
+        function initSupabaseAuth() {
+            if (!window.supabase) {
+                showToast('Library Supabase gagal dimuat. Periksa koneksi internet.', 'error');
+                return;
             }
+            authClient = window.supabase.createClient(SUPABASE_AUTH_URL, SUPABASE_PUBLISHABLE_KEY, {
+                auth: {
+                    persistSession: true,
+                    autoRefreshToken: true,
+                    detectSessionInUrl: true,
+                    storageKey: 'donldr_admin_supabase_auth'
+                }
+            });
         }
 
-        function logoutAdmin() {
+        async function isAuthorizedAdmin(user) {
+            if (!authClient || !user?.email) return false;
+            const { data, error } = await authClient
+                .from('admin_users')
+                .select('email')
+                .eq('email', user.email.toLowerCase())
+                .maybeSingle();
+            if (error) {
+                console.error('Admin allowlist check failed:', error);
+                showToast('Tidak dapat memverifikasi hak administrator. Coba lagi.', 'error');
+                return false;
+            }
+            return Boolean(data);
+        }
+
+        function showAdminDashboard() {
+            document.getElementById('admin-login-screen').classList.add('hidden');
+            document.getElementById('admin-dashboard-wrapper').classList.remove('hidden');
+            refreshAdminDashboard();
+        }
+
+        async function checkAdminSession() {
+            if (!authClient) return;
+            const { data, error } = await authClient.auth.getSession();
+            if (error || !data?.session?.user) return;
+            const allowed = await isAuthorizedAdmin(data.session.user);
+            if (allowed) showAdminDashboard();
+            else await authClient.auth.signOut();
+        }
+
+        async function logoutAdmin() {
+            if (authClient) await authClient.auth.signOut();
             sessionStorage.removeItem(STORAGE_KEY_AUTH);
             document.getElementById('admin-dashboard-wrapper').classList.add('hidden');
             document.getElementById('admin-login-screen').classList.remove('hidden');
+            document.getElementById('admin-email-input').value = '';
             document.getElementById('admin-password-input').value = '';
-            showToast('Sesi Admin telah berakhir.', 'info');
+            showToast('Anda telah keluar dari dashboard administrator.', 'info');
         }
 
         function initSupabase() {
@@ -546,15 +593,37 @@ CREATE POLICY "Allow public read logs" ON download_logs FOR SELECT USING (true);
         }
 
         function setupAdminListeners() {
-            document.getElementById('admin-login-form').addEventListener('submit', (e) => {
+            document.getElementById('admin-login-form').addEventListener('submit', async (e) => {
                 e.preventDefault();
-                const pass = document.getElementById('admin-password-input').value;
-                if (pass === 'admin123') {
-                    sessionStorage.setItem(STORAGE_KEY_AUTH, 'true');
-                    checkAdminSession();
-                    showToast('Selamat datang di Admin Control Center!', 'success');
-                } else {
-                    showToast('Password salah! Gunakan: admin123', 'error');
+                if (!authClient) {
+                    showToast('Koneksi Supabase Auth belum siap. Muat ulang halaman.', 'error');
+                    return;
+                }
+                const email = document.getElementById('admin-email-input').value.trim().toLowerCase();
+                const password = document.getElementById('admin-password-input').value;
+                const submit = e.currentTarget.querySelector('button[type="submit"]');
+                submit.disabled = true;
+                submit.textContent = 'Memverifikasi...';
+                try {
+                    const { data, error } = await authClient.auth.signInWithPassword({ email, password });
+                    if (error || !data?.user) {
+                        showToast('Email atau password tidak valid.', 'error');
+                        return;
+                    }
+                    const allowed = await isAuthorizedAdmin(data.user);
+                    if (!allowed) {
+                        await authClient.auth.signOut();
+                        showToast('Akun berhasil login, tetapi belum diberi akses administrator.', 'error');
+                        return;
+                    }
+                    showAdminDashboard();
+                    showToast('Login administrator berhasil.', 'success');
+                } catch (err) {
+                    console.error(err);
+                    showToast('Terjadi kesalahan saat menghubungi Supabase Auth.', 'error');
+                } finally {
+                    submit.disabled = false;
+                    submit.textContent = 'Masuk ke Dashboard';
                 }
             });
 
