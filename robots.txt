@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /dash.html
+
+Sitemap: https://tik.downldr.my.id/sitemap.xml
