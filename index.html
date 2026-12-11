@@ -18,7 +18,6 @@
     <meta property="og:type" content="website">
     <meta property="og:title" content="TikTok Downloader - Unduh Video MP4 dan Audio MP3">
     <meta property="og:description" content="Panduan dan alat untuk memproses tautan video TikTok publik menjadi format yang tersedia.">
-    <meta property="og:image" content="https://tiktok.donldr.my.id/favicon.svg">
     
     <!-- Schema.org JSON-LD untuk Rich Snippets Google (High CTR) -->
     <script type="application/ld+json">
@@ -344,72 +343,8 @@
         </div>
     </div>
 
-    <!-- MODAL KEBIJAKAN PRIVASI & KETENTUAN LAYANAN (STANDAR GOOGLE ADSENSE) -->
-    <div id="legal-modal" class="fixed inset-0 z-50 hidden bg-slate-950/75 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-white dark:bg-slate-900 w-full max-w-3xl max-h-[85vh] rounded-2xl border border-slate-200 dark:border-slate-800 shadow-2xl flex flex-col overflow-hidden">
-            <div class="p-5 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-900/90">
-                <div class="flex items-center gap-2">
-                    <button onclick="switchLegalTab('privacy')" id="legal-tab-privacy" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-brand-pink text-white transition">
-                        Kebijakan Privasi
-                    </button>
-                    <button onclick="switchLegalTab('terms')" id="legal-tab-terms" class="px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition">
-                        Ketentuan Layanan
-                    </button>
-                </div>
-                <button onclick="closeLegalModal()" class="p-1.5 rounded-lg text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 hover:bg-slate-200/50 dark:hover:bg-slate-800 transition">
-                    <i data-lucide="x" class="w-5 h-5"></i>
-                </button>
-            </div>
-
-            <div class="p-6 overflow-y-auto text-sm text-slate-600 dark:text-slate-300 space-y-4 leading-relaxed">
-                <div id="legal-content-privacy" class="space-y-4">
-                    <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Kebijakan Privasi (Privacy Policy) - tiktok.donldr.my.id</h2>
-                    <p class="text-xs text-slate-400">Terakhir diperbarui: Desember 2026</p>
-                    <p>Di <strong>tiktok.donldr.my.id</strong>, privasi pengunjung kami adalah prioritas utama. Dokumen Kebijakan Privasi ini menjelaskan jenis informasi yang dikumpulkan dan dicatat oleh tiktok.donldr.my.id serta bagaimana kami menggunakannya.</p>
-                    
-                    <h3 class="font-bold text-slate-900 dark:text-white text-base">1. File Log & Analitik Penggunaan</h3>
-                    <p><strong>tiktok.donldr.my.id</strong> mengikuti prosedur standar menggunakan file log untuk menganalisis tren dan mengelola layanan. Informasi yang dicatat meliputi jenis perangkat (Mobile/Desktop), waktu akses, dan tautan publik yang diproses. Data ini tidak terkait dengan informasi pribadi yang dapat mengidentifikasi individu secara langsung, dan kami tidak pernah menyimpan salinan file video di server kami.</p>
-
-                    <h3 class="font-bold text-slate-900 dark:text-white text-base">2. Cookie dan Web Beacon Google AdSense</h3>
-                    <p>Kami menggunakan layanan periklanan pihak ketiga seperti <strong>Google AdSense</strong> untuk menayangkan iklan saat Anda mengunjungi situs web kami:</p>
-                    <ul class="list-disc pl-5 space-y-1.5">
-                        <li>Google, sebagai vendor pihak ketiga, menggunakan cookie (termasuk cookie DART) untuk menayangkan iklan berdasarkan kunjungan pengguna ke <strong>tiktok.donldr.my.id</strong> dan situs lain di internet.</li>
-                        <li>Pengguna dapat memilih untuk tidak menggunakan cookie DART dengan mengunjungi Kebijakan Privasi jaringan iklan dan konten Google di <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener noreferrer" class="text-brand-pink underline">https://policies.google.com/technologies/ads</a>.</li>
-                    </ul>
-
-                    <h3 class="font-bold text-slate-900 dark:text-white text-base">3. Persetujuan</h3>
-                    <p>Dengan menggunakan situs web <strong>tiktok.donldr.my.id</strong>, Anda dengan ini menyetujui Kebijakan Privasi kami dan menyetujui syarat-syaratnya.</p>
-                </div>
-
-                <div id="legal-content-terms" class="hidden space-y-4">
-                    <h2 class="text-xl font-extrabold text-slate-900 dark:text-white">Ketentuan Layanan (Terms of Service) - tiktok.donldr.my.id</h2>
-                    <p class="text-xs text-slate-400">Terakhir diperbarui: Desember 2026</p>
-                    <p>Selamat datang di <strong>tiktok.donldr.my.id</strong>. Dengan mengakses dan menggunakan layanan pengunduh ini, Anda setuju untuk terikat oleh syarat dan ketentuan berikut:</p>
-
-                    <h3 class="font-bold text-slate-900 dark:text-white text-base">1. Penggunaan yang Diizinkan & Hak Cipta</h3>
-                    <p><strong>tiktok.donldr.my.id</strong> adalah alat bantu teknis untuk mengunduh konten video dan audio yang tersedia secara publik di TikTok untuk keperluan pribadi dan non-komersial. Seluruh hak cipta atas video, audio, dan merek dagang tetap menjadi milik masing-masing kreator asli dan ByteDance Ltd.</p>
-
-                    <h3 class="font-bold text-slate-900 dark:text-white text-base">2. Larangan Penyalahgunaan</h3>
-                    <ul class="list-disc pl-5 space-y-1.5">
-                        <li>Anda dilarang mengunduh dan mendistribusikan ulang materi berhak cipta tanpa izin eksplisit dari pemilik konten.</li>
-                        <li>Dilarang melakukan scraping otomatis berlebihan yang dapat mengganggu stabilitas server API kami.</li>
-                    </ul>
-
-                    <h3 class="font-bold text-slate-900 dark:text-white text-base">3. Penafian (Disclaimer)</h3>
-                    <p>Layanan <strong>tiktok.donldr.my.id</strong> disediakan "sebagaimana adanya" tanpa jaminan apa pun. Situs ini bersifat independen dan tidak berafiliasi, disponsori, atau didukung oleh TikTok maupun ByteDance Ltd.</p>
-                </div>
-            </div>
-
-            <div class="p-4 border-t border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/90 flex justify-end">
-                <button onclick="closeLegalModal()" class="px-5 py-2 rounded-xl bg-slate-900 dark:bg-brand-pink text-white text-xs sm:text-sm font-bold hover:opacity-90 transition">
-                    Saya Mengerti & Tutup
-                </button>
-            </div>
-        </div>
-    </div>
-
     <!-- FOOTER -->
-    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 pb-24 mt-auto">
+    <footer class="bg-white dark:bg-slate-900 border-t border-slate-200 dark:border-slate-800 py-8 mt-auto">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
             <div class="flex items-center gap-2">
                 <span class="font-bold text-slate-800 dark:text-slate-200">tiktok.donldr.my.id</span>
@@ -709,34 +644,6 @@
                 throw new Error(payload.error || 'Server downloader sedang sibuk. Silakan coba kembali.');
             }
             return payload.data;
-        }
-
-        function openLegalModal(tab = 'privacy') {
-            document.getElementById('legal-modal').classList.remove('hidden');
-            switchLegalTab(tab);
-        }
-
-        function closeLegalModal() {
-            document.getElementById('legal-modal').classList.add('hidden');
-        }
-
-        function switchLegalTab(tab) {
-            const privacyContent = document.getElementById('legal-content-privacy');
-            const termsContent = document.getElementById('legal-content-terms');
-            const privacyBtn = document.getElementById('legal-tab-privacy');
-            const termsBtn = document.getElementById('legal-tab-terms');
-
-            if (tab === 'privacy') {
-                privacyContent.classList.remove('hidden');
-                termsContent.classList.add('hidden');
-                privacyBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-brand-pink text-white transition';
-                termsBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition';
-            } else {
-                termsContent.classList.remove('hidden');
-                privacyContent.classList.add('hidden');
-                termsBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-brand-pink text-white transition';
-                privacyBtn.className = 'px-3.5 py-1.5 rounded-lg text-xs sm:text-sm font-bold bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 transition';
-            }
         }
 
         function loadAdSenseConfig() {
