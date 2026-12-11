@@ -277,13 +277,13 @@
                         <div class="bg-white dark:bg-slate-900 p-6 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm max-w-4xl">
                             <div class="flex items-center justify-between mb-6 pb-4 border-b border-slate-200 dark:border-slate-800">
                                 <div>
-                                    <h2 class="text-lg font-bold">Konfigurasi Iklan Otomatis & Slot High-CPM</h2>
-                                    <p class="text-xs text-slate-500">Masukkan Publisher ID dan kode slot unit iklan AdSense Anda.</p>
+                                    <h2 class="text-lg font-bold">Konfigurasi Google AdSense</h2>
+                                    <p class="text-xs text-slate-500">Iklan publik tetap nonaktif sampai situs disetujui Google. Masukkan Publisher ID resmi hanya setelah tersedia.</p>
                                 </div>
                                 <label class="inline-flex items-center cursor-pointer">
-                                    <input type="checkbox" id="ads-enabled-toggle" checked class="sr-only peer">
+                                    <input type="checkbox" id="ads-enabled-toggle" disabled class="sr-only peer">
                                     <div class="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer dark:bg-slate-700 peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-emerald-500 relative"></div>
-                                    <span class="ml-2 text-xs font-semibold">Iklan Aktif</span>
+                                    <span class="ml-2 text-xs font-semibold">Nonaktif sampai disetujui</span>
                                 </label>
                             </div>
 
@@ -300,28 +300,13 @@
                                 </div>
 
                                 <div>
-                                    <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Slot 1: Top Leaderboard (Above the Fold)</label>
+                                    <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Slot 1: Display di halaman konten</label>
                                     <textarea id="ads-code-top" rows="2" placeholder="Tempel kode HTML/JS <ins class='adsbygoogle'...> di sini" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono"></textarea>
-                                </div>
-
-                                <div>
-                                    <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Slot 2: In-Result Native Ad (CTR Tertinggi)</label>
-                                    <textarea id="ads-code-result" rows="2" placeholder="Tempel kode HTML/JS <ins class='adsbygoogle'...> di sini" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono"></textarea>
                                 </div>
 
                                 <div>
                                     <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Slot 3: Mid-Content Multiplex / Article Ad</label>
                                     <textarea id="ads-code-middle" rows="2" placeholder="Tempel kode HTML/JS <ins class='adsbygoogle'...> di sini" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono"></textarea>
-                                </div>
-
-                                <div>
-                                    <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Slot 4: Popup Siap Download Native / Rectangle (300x250)</label>
-                                    <textarea id="ads-code-popup" rows="2" placeholder="Tempel kode HTML/JS <ins class='adsbygoogle'...> di sini" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono"></textarea>
-                                </div>
-
-                                <div>
-                                    <label class="block text-xs font-semibold uppercase text-slate-500 mb-1.5">Slot 5: Sticky Anchor Banner (Bottom Screen)</label>
-                                    <textarea id="ads-code-anchor" rows="2" placeholder="Tempel kode HTML/JS <ins class='adsbygoogle'...> di sini" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-xs font-mono"></textarea>
                                 </div>
 
                                 <div class="pt-2">
@@ -672,14 +657,11 @@ CREATE POLICY "Allow public read logs" ON download_logs FOR SELECT USING (true);
             if (!raw) return;
             try {
                 const config = JSON.parse(raw);
-                document.getElementById('ads-enabled-toggle').checked = config.enabled;
+                document.getElementById('ads-enabled-toggle').checked = false;
                 document.getElementById('ads-pub-id').value = config.pubId || '';
                 document.getElementById('ads-cpm-rate').value = config.cpmRate || 4.20;
                 document.getElementById('ads-code-top').value = config.codeTop || '';
-                document.getElementById('ads-code-result').value = config.codeResult || '';
                 document.getElementById('ads-code-middle').value = config.codeMiddle || '';
-                document.getElementById('ads-code-popup').value = config.codePopup || '';
-                document.getElementById('ads-code-anchor').value = config.codeAnchor || '';
             } catch (e) {
                 console.error(e);
             }
@@ -868,18 +850,15 @@ CREATE POLICY "Allow public read logs" ON download_logs FOR SELECT USING (true);
             document.getElementById('adsense-form').addEventListener('submit', (e) => {
                 e.preventDefault();
                 const config = {
-                    enabled: document.getElementById('ads-enabled-toggle').checked,
+                    enabled: false,
                     pubId: document.getElementById('ads-pub-id').value.trim(),
                     cpmRate: parseFloat(document.getElementById('ads-cpm-rate').value) || 4.20,
                     codeTop: document.getElementById('ads-code-top').value,
-                    codeResult: document.getElementById('ads-code-result').value,
                     codeMiddle: document.getElementById('ads-code-middle').value,
-                    codePopup: document.getElementById('ads-code-popup').value,
-                    codeAnchor: document.getElementById('ads-code-anchor').value
                 };
                 localStorage.setItem(STORAGE_KEY_ADS, JSON.stringify(config));
                 refreshAdminDashboard();
-                showToast('Konfigurasi Google AdSense disimpan!', 'success');
+                showToast('Konfigurasi disimpan. Iklan tetap nonaktif sampai situs disetujui Google.', 'success');
             });
 
             document.getElementById('supabase-form').addEventListener('submit', (e) => {

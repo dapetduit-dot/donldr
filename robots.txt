@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /dash.html
 
-Sitemap: https://tik.downldr.my.id/sitemap.xml
+Sitemap: https://tiktok.donldr.my.id/sitemap.xml
