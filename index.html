@@ -5,9 +5,9 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     
     <!-- HIGH SEO META TAGS -->
-    <title>tiktok.donldr.my.id - Download Video TikTok Tanpa Watermark HD & MP3 Gratis</title>
-    <meta name="description" content="tiktok.donldr.my.id - Download video TikTok tanpa watermark kualitas Full HD 1080p dan ekstrak audio MP3 gratis, cepat, dan tanpa batas. Alat pengunduh TikTok terbaik.">
-    <meta name="keywords" content="tiktok.donldr.my.id, tiktok downloader, download video tiktok tanpa watermark, snaptik, ssstiktok, tiktok mp3 downloader, unduh video tiktok hd">
+    <title>TikTok Downloader - Unduh Video TikTok MP4 dan Audio MP3</title>
+    <meta name="description" content="Gunakan TikTok Downloader untuk memproses tautan video publik dan memilih hasil MP4 atau audio MP3 yang tersedia. Baca panduan format, privasi, dan hak cipta.">
+    <meta name="keywords" content="TikTok Downloader, unduh video TikTok, MP4, MP3, panduan video, audio, hak cipta">
     <meta name="robots" content="index, follow">
     <link rel="canonical" href="https://tiktok.donldr.my.id/">
     
@@ -16,9 +16,9 @@
     
     <!-- Open Graph / Social Media SEO -->
     <meta property="og:type" content="website">
-    <meta property="og:title" content="tiktok.donldr.my.id - Download Video TikTok Tanpa Watermark HD">
-    <meta property="og:description" content="Unduh video TikTok favorit Anda tanpa tanda air dalam kualitas HD secara instan dan gratis di tiktok.donldr.my.id.">
-    <meta property="og:image" content="https://placehold.co/1200x630/0f172a/ec4899?text=tiktok.donldr.my.id">
+    <meta property="og:title" content="TikTok Downloader - Unduh Video MP4 dan Audio MP3">
+    <meta property="og:description" content="Panduan dan alat untuk memproses tautan video TikTok publik menjadi format yang tersedia.">
+    <meta property="og:image" content="https://tiktok.donldr.my.id/favicon.svg">
     
     <!-- Schema.org JSON-LD untuk Rich Snippets Google (High CTR) -->
     <script type="application/ld+json">
@@ -34,7 +34,7 @@
         "@type": "Offer",
         "price": "0",
         "priceCurrency": "IDR"
-      },
+      }
     }
     </script>
 
@@ -222,7 +222,7 @@
                             </button>
                             <button onclick="triggerFileDownload('mp3')" class="sm:col-span-2 w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-semibold text-sm flex items-center justify-center gap-2 border border-slate-200 dark:border-slate-700 transition">
                                 <i data-lucide="music" class="w-4 h-4 text-brand-pink"></i>
-                                <span>Download Audio MP3 Original (320kbps)</span>
+                                <span>Download Audio MP3</span>
                             </button>
                         </div>
                     </div>
@@ -269,7 +269,7 @@
                         <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
                     </summary>
                     <div class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">Ya, 100% gratis selamanya. Anda dapat mengunduh video TikTok tanpa tanda air sebanyak yang Anda mau tanpa perlu mendaftar atau membayar biaya langganan.</p>
+                        <p itemprop="text">Saat ini fitur utama dapat digunakan tanpa biaya dan tanpa membuat akun. Ketersediaan layanan dan format dapat berubah sesuai kondisi teknis.</p>
                     </div>
                 </details>
 
@@ -289,7 +289,7 @@
                         <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
                     </summary>
                     <div class="mt-3 text-sm text-slate-600 dark:text-slate-400 leading-relaxed" itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer">
-                        <p itemprop="text">Tentu saja! Setelah menempelkan tautan video, klik tombol <strong>Download Audio MP3 Original</strong> untuk menyimpan musik latar TikTok secara terpisah.</p>
+                        <p itemprop="text">Jika opsi MP3 tersedia setelah tautan diproses, Anda dapat memilihnya untuk menyimpan audio dari video. Hak atas musik atau suara tetap berada pada pemegang haknya.</p>
                     </div>
                 </details>
             </div>
@@ -416,10 +416,11 @@
                 <span>&copy; 2026. Tidak berafiliasi dengan TikTok atau ByteDance Ltd.</span>
             </div>
             <div class="flex flex-wrap items-center justify-center gap-5">
-                <a href="#cara-download" onclick="switchView('home')" class="hover:text-brand-pink transition">Panduan</a>
-                <a href="#faq" onclick="switchView('home')" class="hover:text-brand-pink transition">FAQ</a>
-                <button onclick="openLegalModal('privacy')" class="hover:text-brand-pink transition font-medium">Kebijakan Privasi</button>
-                <button onclick="openLegalModal('terms')" class="hover:text-brand-pink transition font-medium">Ketentuan Layanan</button>
+                <a href="/panduan/" class="hover:text-brand-pink transition">Artikel & Panduan</a>
+                <a href="/about.html" class="hover:text-brand-pink transition">Tentang Kami</a>
+                <a href="/contact.html" class="hover:text-brand-pink transition">Kontak</a>
+                <a href="/privacy.html" class="hover:text-brand-pink transition font-medium">Kebijakan Privasi</a>
+                <a href="/terms.html" class="hover:text-brand-pink transition font-medium">Ketentuan Layanan</a>
             </div>
         </div>
     </footer>
@@ -437,21 +438,12 @@
         let pendingDownloadInfo = null;
         let downloadCountdownTimer = null;
 
-        const initialSeedLogs = [
-            { id: '1', tiktok_url: 'https://www.tiktok.com/@travelid/video/739102931', author: '@travelid', format: 'MP4 HD', device_type: 'Mobile', created_at: new Date(Date.now() - 3600000 * 2).toISOString() },
-            { id: '2', tiktok_url: 'https://www.tiktok.com/@kulinerjakarta/video/739102932', author: '@kulinerjakarta', format: 'MP3 Audio', device_type: 'Mobile', created_at: new Date(Date.now() - 3600000 * 5).toISOString() },
-            { id: '3', tiktok_url: 'https://www.tiktok.com/@techreview/video/739102933', author: '@techreview', format: 'MP4 HD', device_type: 'Desktop', created_at: new Date(Date.now() - 3600000 * 12).toISOString() },
-            { id: '4', tiktok_url: 'https://www.tiktok.com/@komedilucu/video/739102934', author: '@komedilucu', format: 'MP4 SD', device_type: 'Mobile', created_at: new Date(Date.now() - 3600000 * 26).toISOString() },
-            { id: '5', tiktok_url: 'https://www.tiktok.com/@musikviral/video/739102935', author: '@musikviral', format: 'MP3 Audio', device_type: 'Mobile', created_at: new Date(Date.now() - 3600000 * 48).toISOString() }
-        ];
-
         document.addEventListener('DOMContentLoaded', () => {
             lucide.createIcons();
             initTheme();
             initSupabase();
             loadPublicSiteSettings();
             loadAdSenseConfig();
-            ensureSeedLogs();
             setupEventListeners();
         });
 
@@ -525,12 +517,6 @@
                 }
             } catch (err) {
                 console.warn('Website settings could not be loaded:', err);
-            }
-        }
-
-        function ensureSeedLogs() {
-            if (!localStorage.getItem(STORAGE_KEY_LOGS)) {
-                localStorage.setItem(STORAGE_KEY_LOGS, JSON.stringify(initialSeedLogs));
             }
         }
 
